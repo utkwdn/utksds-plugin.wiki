@@ -1,0 +1,1 @@
+Tabs is functioning, however, the live update to the 'row of tabs' (navigation) does not respond quickly onChange. Not currently sure if this is something that can be corrected. Clicking off the tab, and then back on sometimes makes the tabs appear.
