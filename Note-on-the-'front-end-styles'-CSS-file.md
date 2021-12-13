@@ -1,0 +1,7 @@
+This plugin uses a package called [Create Guten Block](https://www.npmjs.com/package/create-guten-block) to do some of the NPM commands. This package wants to create a front-end stylesheet, and an editor stylesheet during the build process.
+
+We are not using the 'front end' style, instead are relying on the [UI framework stylesheet](https://github.utk.edu/ocm/utksds-framework) on the front-end. This makes the front-end style unnecessary to generate. However, the “check” process of `run build` looks for the front-end stylesheet in `/dist/`. If the script does not find one, an ugly error will be thrown.
+
+Logic dictates that if you don't need a `style.css` you should not generate it. However, if it's not generated, the build task with throw an error. But there is nowhere in our files that explicitly tells the plugin to generate the stylesheet, it is just part of the default build process of the Create Guten Block package—every block has a `style.css` and an `editor.css`, and the package does the rest.
+
+During development we commented out all the `style.css` includes, this resulted in the build process not building a `style.css` and therefore threw an ugly error. To remedy this, be sure to have at least ONE block that includes a style.css. It can even be blank. This will create an extraneous file, but will solve the error. We can then simply not enqueue that stylesheet, and will never need to be loaded. It will simply be a blank file in the `/dist/` directory.
