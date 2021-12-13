@@ -1,0 +1,3 @@
+At first, our plan was to modify existing core blocks, such as column and buttons. We built a proof of concept in which we added classes to the existing button block. Through consultation with members of the campus community, we have decided on a different approach.
+
+WordPress has made significant changes, rapidly, to the core blocks. Building upon them runs the risk of a future WordPress release breaking our work. Further, not relying on WordPress's core blocks allows us to completely disable WP's default Gutenberg stylesheet and allow us to build an design system completely independent of WordPress.
